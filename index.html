@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/x-icon" href="../imgonline-com-ua-favicon-m89Sa1rDM5el.ico" />
+  <link rel="stylesheet" href="./index.css" />
+  <title data-i18n="page_title">Головна</title>
+  
+  
+  <style>
+  .language-dropdown {
+    position: relative;
+    display: inline-block;
+    margin: 15px;
+  }
+
+  .lang-btn {
+    position: absolute;
+    background-color: #fff;
+    
+    padding: 10px 30px;
+    font-size: 22px;
+    cursor: pointer;
+    border-radius: 4px;
+    left: 10px;
+    top: 20px;
+  }
+
+  .lang-options {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    min-width: 120px;
+    border: 1px solid #ccc;
+    z-index: 1000;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+
+  .lang-options button {
+    background: none;
+    border: none;
+    padding: 30px 12px;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  .lang-options button:hover {
+    background-color: #ffffff;
+   
+
+  }
+
+button10{
+  cursor: pointer;
+}
+
+
+
+   
+    
+   
+    footer {
+      background-color: #f1f1f1;
+      padding: 40px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    footer ul {
+      list-style: none;
+      padding: 0;
+    }
+    footer a {
+      color: inherit;
+      text-decoration: none;
+    }
+    footer h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+  <marquee behavior="scroll" direction="left" scrollamount="7" loop="4" style="color: black; background-color: #fafde3; font-size:20px;" data-i18n="marquee">
+    Найкращі сумки із намистин тільки у нас!
+  </marquee>
+
+  </style>
+
+<!-- КНОПКА ПЕРЕКЛЮЧАТЕЛЯ -->
+<div class="language-dropdown">
+  <button class="lang-btn" id="langToggle">🌐 Мова</button>
+  <div class="lang-options" id="langOptions">
+    <button10 onclick="setLanguage('uk')"><br>🇺🇦 Українська</br></button10>
+    <button10 onclick="setLanguage('ru')"><br>🇷🇺 Русский<br></button10>
+    <button10 onclick="setLanguage('en')"><br>🇬🇧 English</br></button10>
+    <button10 onclick="setLanguage('fr')"><br>🇫🇷 Français</button10></button10>
+  </div>
+</div>
+
+<script>
+  const langBtn = document.getElementById('langToggle');
+  const langOptions = document.getElementById('langOptions');
+
+  langBtn.addEventListener('click', () => {
+    langOptions.style.display = langOptions.style.display === 'block' ? 'none' : 'block';
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!langBtn.contains(e.target) && !langOptions.contains(e.target)) {
+      langOptions.style.display = 'none';
+    }
+  });
+
+  // Автоматическое обновление текста на кнопке в зависимости от выбранного языка
+  const langNames = {
+    uk: "🌐 Мова",
+    ru: "🌐 Язык",
+    en: "🌐 Language",
+    fr: "🌐 Langue"
+  };
+
+  function updateLangButton(lang) {
+    document.getElementById("langToggle").textContent = langNames[lang] || "🌐";
+  }
+
+  const savedLang = localStorage.getItem('siteLanguage') || 'uk';
+  updateLangButton(savedLang);
+
+  // Расширим функцию setLanguage
+  const originalSetLanguage = setLanguage;
+  setLanguage = function(lang) {
+    originalSetLanguage(lang);
+    updateLangButton(lang);
+  };
+</script>
+ 
+
+  <p data-i18n="brand">BOROVLOV <br>BEADBAGS</p>
+
+  <a href="#" target="_blank">
+    <button style="margin-top:10px; margin-left:170px;" data-i18n="account">Акаунт</button>
+  </a>
+  <a href="https://www.instagram.com/borovlov_beadbags/?__pwa=1" target="_blank">
+    <button style="margin-top:10px; margin-left:870px;" data-i18n="instagram">Інстаграм</button>
+  </a>
+  <a href="../magazine/index.html" target="_blank">
+    <button style="margin-top:10px; margin-left:400px;" data-i18n="shop">Магазин</button>
+  </a>
+  <a href="#" target="_blank">
+    <button style="margin-top:10px; margin-left:1125px;" data-i18n="contacts">Контакти</button>
+  </a>
+
+  <img src="bb.png" alt="label" width="1500" height="711" style="margin-top:110px;" />
+
+  <!-- ФУТЕР -->
+  <footer>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; max-width: 1200px; margin: auto;">
+      <div style="flex: 1; min-width: 200px; margin-bottom: 20px;">
+        <h3 data-i18n="footer_users">Користувачам і партнерам</h3>
+        <ul>
+          <li><a href="#" data-i18n="footer_policy">Політика конфіденційності</a></li>
+          <li><a href="#" data-i18n="footer_about_us">Про нас</a></li>
+          <li><a href="#" data-i18n="footer_grow_together">Розвиваємо разом</a></li>
+        </ul>
+      </div>
+      <div style="flex: 1; min-width: 200px; margin-bottom: 20px;">
+        <h3 data-i18n="footer_devices">На пристроях</h3>
+        <ul>
+          <li><a href="#" data-i18n="footer_tv">Телевізори</a></li>
+          <li><a href="#" data-i18n="footer_mobile">Мобільні пристрої</a></li>
+          <li><a href="#" data-i18n="footer_pc">Комп'ютери</a></li>
+        </ul>
+      </div>
+      <div style="flex: 1; min-width: 200px; margin-bottom: 20px;">
+        <h data-i18n="footer_support">Підтримка</h>
+        <p2 style="margin: 8px 0;">support@borovlov.com</p2>
+        <ul>
+          <li><a href="#" data-i18n="footer_contacts">Контакти</a></li>
+          <li><a href="#" data-i18n="footer_faq">Питання і відповіді</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <hr style="margin: 30px 0; border-color: #ccc;" />
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; max-width: 1200px; margin: auto; align-items: center;">
+      <div style="margin-bottom: 15px;">
+        <p1  data-i18n="footer_socials" style="margin: 0 0 8px; font-size: 15px; left: 15px;">Ми в соцмережах:</p1>
+        <div style="display: flex; gap: 10px;">
+          <!-- Ссылки на соцсети (SVG) -->
+          <!-- ...сюда вставлены SVG и ссылки, как у тебя... -->
+          
+          <a href="https://facebook.com" target="_blank" aria-label="Facebook">
+            <svg width="24" height="24" fill="#3b5998" viewBox="0 0 24 24">
+              <path d="M22.675 0h-21.35C.597 0 0 .6 0 1.35v21.3C0 23.4.597 24 1.325 24H12.82v-9.294H9.692v-3.622h3.127V8.41c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.464.098 2.796.142v3.24l-1.918.001c-1.504 0-1.796.715-1.796 1.763v2.31h3.587l-.467 3.622h-3.12V24h6.116c.728 0 1.325-.6 1.325-1.35v-21.3C24 .6 23.403 0 22.675 0z"/>
+            </svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" aria-label="Instagram">
+            <svg width="24" height="24" fill="#E4405F" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.849.07 1.366.062 2.633.37 3.608 1.346.975.976 1.283 2.243 1.345 3.609.058 1.265.07 1.645.07 4.849s-.012 3.584-.07 4.849c-.062 1.366-.37 2.633-1.345 3.608-.976.975-2.243 1.283-3.609 1.345-1.265.058-1.645.07-4.849.07s-3.584-.012-4.849-.07c-1.366-.062-2.633-.37-3.609-1.345-.975-.976-1.283-2.243-1.345-3.609C2.175 15.647 2.163 15.267 2.163 12s.012-3.584.07-4.849c.062-1.366.37-2.633 1.345-3.609C4.553 2.602 5.82 2.294 7.186 2.232 8.451 2.174 8.831 2.163 12 2.163zm0-2.163C8.741 0 8.332.012 7.052.07 5.687.131 4.42.439 3.445 1.414 2.47 2.39 2.162 3.657 2.1 5.023 2.042 6.304 2.03 6.713 2.03 10s.012 3.696.07 4.977c.062 1.366.37 2.633 1.345 3.608.976.975 2.243 1.283 3.609 1.345C8.332 20.988 8.741 21 12 21s3.668-.012 4.948-.07c1.366-.062 2.633-.37 3.609-1.345.975-.976 1.283-2.243 1.345-3.609.058-1.281.07-1.69.07-4.977s-.012-3.668-.07-4.948c-.062-1.366-.37-2.633-1.345-3.609C19.58.439 18.313.131 16.948.07 15.668.012 15.259 0 12 0z"/>
+              <path d="M12 5.838A6.162 6.162 0 0 0 5.838 12 6.162 6.162 0 0 0 12 18.162 6.162 6.162 0 0 0 18.162 12 6.162 6.162 0 0 0 12 5.838zm0 10.141A3.979 3.979 0 0 1 8.021 12 3.979 3.979 0 0 1 12 8.021 3.979 3.979 0 0 1 15.979 12 3.979 3.979 0 0 1 12 15.979z"/>
+              <circle cx="18.406" cy="5.594" r="1.44"/>
+            </svg>
+          </a>
+          <a href="https://t.me" target="_blank" aria-label="Telegram">
+            <svg width="24" height="24" fill="#0088cc" viewBox="0 0 24 24">
+              <path d="M9.964 16.457l-.403 5.384c.576 0 .827-.248 1.134-.546l2.719-2.58 5.63 4.098c1.033.57 1.765.27 2.027-.957l3.673-17.364c.343-1.6-.577-2.22-1.64-1.83L1.173 9.842c-1.58.616-1.56 1.5-.27 1.897l5.855 1.827 13.563-8.55c.637-.415 1.22-.187.742.228z"/>
+            </svg>
+          </a>
+          <a href="https://tiktok.com" target="_blank" aria-label="TikTok">
+            <svg width="24" height="24" fill="#000000" viewBox="0 0 24 24">
+              <path d="M12.001 2.002a1 1 0 0 1 1 1c.002 2.004 1.495 3.497 3.5 3.498a1 1 0 1 1 0 2c-1.657-.001-3.092-.77-4-1.96V16a5 5 0 1 1-2-4V9.5a1 1 0 1 1 2 0v6.5a3 3 0 1 0 0-6V3a1 1 0 0 1 1-1z"/>
+            </svg>
+          </a>
+          <a href="https://x.com" target="_blank" aria-label="X">
+            <svg width="24" height="24" fill="#000" viewBox="0 0 24 24">
+              <path d="M21.7 2h-3.3L12 9.3 5.6 2H2l8.3 9.5L2 22h3.3L12 13.5 18.4 22H22l-8.3-9.5L21.7 2z"/>
+            </svg>
+          </a>
+          <!-- Другие соцсети... -->
+        </div>
+      </div>
+      <div>
+        <p1 data-i18n="footer_apps" style="margin: 0 0 8px;">Наші застосунки:</p1>
+        <span>📺 Smart TV</span>
+        <span>📱 App Store</span>
+        <span>📱 Google Play</span>
+        <span>📱 AppGallery</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ЯЗЫКОВОЙ СКРИПТ -->
+  <script>
+    const translations = {
+      uk: {
+        page_title: "Головна",
+        marquee: "Найкращі сумки із намистин тільки у нас!",
+        brand: "BOROVLOV\nBEADBAGS",
+        account: "Акаунт",
+        instagram: "Інстаграм",
+        shop: "Магазин",
+        contacts: "Контакти",
+        footer_users: "Користувачам і партнерам",
+        footer_policy: "Політика конфіденційності",
+        footer_about_us: "Про нас",
+        footer_grow_together: "Розвиваємо разом",
+        footer_devices: "На пристроях",
+        footer_tv: "Телевізори",
+        footer_mobile: "Мобільні пристрої",
+        footer_pc: "Комп'ютери",
+        footer_support: "Підтримка",
+        footer_contacts: "Контакти",
+        footer_faq: "Питання і відповіді",
+        footer_socials: "Ми в соцмережах:",
+        footer_apps: "Наші застосунки:"
+      },
+      ru: {
+        page_title: "Главная",
+        marquee: "Лучшие сумки из бусин только у нас!",
+        brand: "BOROVLOV\nBEADBAGS",
+        account: "Аккаунт",
+        instagram: "Инстаграм",
+        shop: "Магазин",
+        contacts: "Контакты",
+        footer_users: "Пользователям и партнёрам",
+        footer_policy: "Политика конфиденциальности",
+        footer_about_us: "О нас",
+        footer_grow_together: "Развиваем вместе",
+        footer_devices: "На устройствах",
+        footer_tv: "Телевизоры и плееры",
+        footer_mobile: "Мобильные устройства",
+        footer_pc: "Компьютеры",
+        footer_support: "Поддержка",
+        footer_contacts: "Контакты",
+        footer_faq: "Вопросы и ответы",
+        footer_socials: "Мы в соцсетях:",
+        footer_apps: "Наши приложения:"
+      },
+      en: {
+        page_title: "Home",
+        marquee: "The best beaded bags only with us!",
+        brand: "BOROVLOV\nBEADBAGS",
+        account: "Account",
+        instagram: "Instagram",
+        shop: "Shop",
+        contacts: "Contacts",
+        footer_users: "For users & partners",
+        footer_policy: "Privacy policy",
+        footer_about_us: "About us",
+        footer_grow_together: "Grow with us",
+        footer_devices: "On devices",
+        footer_tv: "TVs and players",
+        footer_mobile: "Mobile devices",
+        footer_pc: "Computers",
+        footer_support: "Support",
+        footer_contacts: "Contacts",
+        footer_faq: "FAQ",
+        footer_socials: "We are on social:",
+        footer_apps: "Our apps:"
+      },
+      fr: {
+        page_title: "Accueil",
+        marquee: "Les meilleurs sacs perlés uniquement chez nous !",
+        brand: "BOROVLOV\nBEADBAGS",
+        account: "Compte",
+        instagram: "Instagram",
+        shop: "Boutique",
+        contacts: "Contacts",
+        footer_users: "Utilisateurs et partenaires",
+        footer_policy: "Politique de confidentialité",
+        footer_about_us: "À propos de nous",
+        footer_grow_together: "Développons ensemble",
+        footer_devices: "Sur les appareils",
+        footer_tv: "Téléviseurs et lecteurs",
+        footer_mobile: "Appareils mobiles",
+        footer_pc: "Ordinateurs",
+        footer_support: "Assistance",
+        footer_contacts: "Contacts",
+        footer_faq: "Questions fréquentes",
+        footer_socials: "Nous sommes sur :",
+        footer_apps: "Nos applications :"
+      }
+    };
+
+    function setLanguage(lang) {
+      if (!translations[lang]) return;
+      localStorage.setItem('siteLanguage', lang);
+      document.title = translations[lang].page_title;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const txt = translations[lang][key];
+        if (txt) {
+          // Если в <p> есть переносы строк — заменяем их на <br>
+          if (el.tagName.toLowerCase() === 'p' && txt.includes('\n')) {
+            el.innerHTML = txt.replace(/\n/g, "<br>");
+          } else {
+            el.textContent = txt;
+          }
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedLang = localStorage.getItem('siteLanguage') || 'uk';
+      setLanguage(savedLang);
+    });
+  </script>
+
+
+
+</body>
+</html>
